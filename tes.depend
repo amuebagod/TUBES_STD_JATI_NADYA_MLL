@@ -1,0 +1,23 @@
+# depslib dependency file v1.0
+1797147193 source:d:\tp struktur data\latuts\tes\main.cpp
+	<iostream>
+	"test.h"
+
+1796823447 d:\tp struktur data\latuts\tes\tes.h
+	<string>
+	<iostream>
+
+1797146030 source:d:\tp struktur data\latuts\tes\tes.cpp
+	"test.h"
+	<iostream>
+	<string>
+
+1797157511 d:\tp struktur data\latuts\tes\test.h
+	<string>
+	<iostream>
+
+1797146030 d:\tp struktur data\latuts\tes\tes.cpp
+	"test.h"
+	<iostream>
+	<string>
+
