@@ -93,7 +93,7 @@ adrJadwal findJadwalByKode(MLL L, string kodePenerbangan) {
     while (p != nullptr) {
         adrJadwal q;
 
-        // Cari di Gate 1
+        // Cari di Gate 1 Euy Soalnya Keren Gate 1 nihhhhh
         q = p->gate1;
         while (q != nullptr) {
             if (q->info.kodePenerbangan == kodePenerbangan) {
