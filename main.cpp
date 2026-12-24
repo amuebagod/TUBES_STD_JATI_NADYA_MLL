@@ -22,4 +22,5 @@ int main() {
     printall(L);   // urutan di Gate 1 harus: JT-10 (08:30), QG-77 (09:15), GA-402 (10:00)
     return 0;
 }
+//ngetes doang ini
 
