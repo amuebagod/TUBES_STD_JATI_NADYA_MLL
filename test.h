@@ -12,13 +12,13 @@ struct Airport{
 };
 
 struct Jadwal{
-    string kodePenerbangan; // contoh: "GA-402"
-    string maskapai;        // contoh: "Garuda Indonesia"
-    string tujuan;          // contoh: "DPS"
-    int jamKeberangkatan;   // dalam menit: jam*60+menit
-    int jamKedatangan;      // dalam menit
-    int gate;               // gate keberangkatan (1..3)
-    string statusPenerbangan; // On Time / Delayed / Departed / Boarding / Scheduled
+    string kodePenerbangan;   // contoh: "GA402"
+    string maskapai;          // contoh: "Garuda Indonesia"
+    string tujuan;            // contoh: "DPS"
+    int jamKeberangkatan;     // dalam menit: jam*60+menit
+    int jamKedatangan;        // dalam menit
+    int gate;                 // 1..3
+    string statusPenerbangan; // "On Time" / "Delayed"
 };
 
 typedef struct elmAirport *adrAirport;
@@ -28,7 +28,6 @@ struct elmAirport{
     Airport info;
     adrAirport next;
     adrAirport prev;
-
     adrJadwal gate1;
     adrJadwal gate2;
     adrJadwal gate3;
@@ -44,32 +43,29 @@ struct MLL{
     adrAirport last;
 };
 
-
+// Create
 void createList(MLL &L);
-void insertAirport(MLL &L, adrAirport P);
 adrAirport createAirport(Airport &data);
 adrJadwal createJadwal(Jadwal &data);
-adrAirport findAirportByKota(MLL L, string kota);
-bool jadwalKosong(adrAirport p);
-bool deleteAirportByKota(MLL &L, string kota);
-void deleteAllChildGate(adrJadwal &head);
-void deleteAllChild(adrAirport P);
-bool deleteJadwalDiGate(adrJadwal &head, string kodePenerbangan);
-bool deleteJadwalByKode(MLL &L, string kodePenerbangan);
-bool insertJadwalDiGate(adrJadwal &head, adrJadwal q);
-bool insertJadwal(MLL L, adrAirport p, adrJadwal q);
-adrJadwal findJadwalByKode(MLL L, string kodePenerbangan);
-bool jamValid(int jam, int menit);
-int konversiJam(int jam, int menit);
-void printJam(int menit);
-void printAirportByKota(MLL L, string kota);
-void printall(MLL L);
-void printJadwal(adrAirport p);
 
-\\tambahnan sementara
+// Airport
 adrAirport findAirportByIATA(MLL L, string kodeIATA);
+void insertAirport(MLL &L, adrAirport p);
+void deleteAirportByIATA(MLL &L, string kodeIATA);
 void printAirportByIATA(MLL L, string kodeIATA);
-bool insertAirport(MLL &L, adrAirport P) {
 
+// Jadwal
+adrJadwal findJadwalByKode(MLL L, string kodePenerbangan, adrAirport &pemilik);
+void insertJadwal(MLL L, adrAirport p, adrJadwal q);
+void deleteJadwalByKode(MLL &L, string kodePenerbangan);
+void updateJadwal(MLL &L, string kodePenerbangan, int berangkatBaru, int tibaBaru);
+
+// Print
+void printJam(int menit);
+void printGate(int noGate, adrJadwal head);
+void printJadwal(adrAirport p);
+void printall(MLL L);
+void printSemuaAirport(MLL L);
+void printSemuaJadwal(MLL L);
 
 #endif
