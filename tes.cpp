@@ -1,12 +1,6 @@
 #include "test.h"
+#include <iostream>
 
-// Catatan: di banyak fungsi, gate dipilih dengan baris ini:
-//   adrJadwal &head = (g == 1) ? p->gate1 : (g == 2) ? p->gate2 : p->gate3;
-// artinya "head" adalah nama lain dari gate1 / gate2 / gate3 sesuai nilai g,
-// jadi kalau head diubah, gate aslinya ikut berubah.
-// Penghapusan hanya MELEPAS pointer dari list (tidak memakai delete).
-
-// ===== CREATE =====
 void createList(MLL &L) {
     L.first = nullptr;
     L.last = nullptr;
@@ -26,12 +20,12 @@ adrAirport createAirport(Airport &data) {
 adrJadwal createJadwal(Jadwal &data) {
     adrJadwal p = new elmJadwal;
     p->info = data;
-    p->info.statusPenerbangan = "On Time"; // status otomatis
+    p->info.statusPenerbangan = "On Time";
     p->next = nullptr;
     return p;
 }
 
-// ===== AIRPORT =====
+//AIRPORT
 adrAirport findAirportByIATA(MLL L, string kodeIATA) {
     adrAirport p = L.first;
     while (p != nullptr) {
@@ -68,22 +62,22 @@ void deleteAirportByIATA(MLL &L, string kodeIATA) {
         return;
     }
 
-    // lepas semua jadwal di gate 1, 2, 3
+    // lepas semua jadwal di gate
     p->gate1 = nullptr;
     p->gate2 = nullptr;
     p->gate3 = nullptr;
 
     // lepas airport dari list
-    if (p == L.first && p == L.last) {      // satu-satunya
+    if (p == L.first && p == L.last) {
         L.first = nullptr;
         L.last = nullptr;
-    } else if (p == L.first) {              // pertama
+    } else if (p == L.first) {
         L.first = p->next;
         L.first->prev = nullptr;
-    } else if (p == L.last) {               // terakhir
+    } else if (p == L.last) {
         L.last = p->prev;
         L.last->next = nullptr;
-    } else {                                // tengah
+    } else {
         p->prev->next = p->next;
         p->next->prev = p->prev;
     }
@@ -103,8 +97,7 @@ void printAirportByIATA(MLL L, string kodeIATA) {
     cout << "Kota      : " << p->info.kota << endl;
 }
 
-// ===== JADWAL =====
-//find jadwal
+//JADWAL
 adrJadwal findJadwalByKode(MLL L, string kodePenerbangan, adrAirport &pemilik) {
     pemilik = nullptr;
     adrAirport p = L.first;
@@ -146,6 +139,7 @@ adrJadwal findJadwalByKode(MLL L, string kodePenerbangan, adrAirport &pemilik) {
 }
 
 
+
 void insertJadwal(MLL L, adrAirport p, adrJadwal q) {
     int gate = q->info.gate;
     if (gate < 1 || gate > 3) {
@@ -158,7 +152,6 @@ void insertJadwal(MLL L, adrAirport p, adrJadwal q) {
         return;
     }
 
-    // ambil head gate yang dipilih
     adrJadwal head;
     if (gate == 1) {
         head = p->gate1;
@@ -178,10 +171,8 @@ void insertJadwal(MLL L, adrAirport p, adrJadwal q) {
         cek = cek->next;
     }
 
-    // sisip terurut berdasarkan jam keberangkatan
     if (head == nullptr || q->info.jamKeberangkatan < head->info.jamKeberangkatan) {
-        q->next = head;     // kosong, atau paling awal
-        // q jadi elemen pertama, tulis ke gate aslinya
+        q->next = head;
         if (gate == 1) {
             p->gate1 = q;
         } else if (gate == 2) {
@@ -200,51 +191,53 @@ void insertJadwal(MLL L, adrAirport p, adrJadwal q) {
     cout << "Jadwal berhasil ditambahkan." << endl;
 }
 
-void deleteJadwalByKode(MLL &L, string kodePenerbangan) {
-    adrAirport p = L.first;
-    while (p != nullptr) {
-        for (int g = 1; g <= 3; g++) {
-            // ambil head gate yang sedang diperiksa
-            adrJadwal head;
-            if (g == 1) {
-                head = p->gate1;
-            } else if (g == 2) {
-                head = p->gate2;
+void deleteJadwalByKode(MLL &L, string kodePenerbangan){
+    adrAirport p;
+    adrJadwal q;
+    q =findJadwalByKode(L,kodePenerbangan,p);
+    if(q == nullptr){
+        cout << "jadwal tidak ditemukan" << endl;
+    } else{
+        adrJadwal head;
+
+        if(q->info.gate == 1){
+            head = p->gate1;
+            if (head->info.kodePenerbangan == kodePenerbangan){
+                p->gate1 = q->next;
             } else {
-                head = p->gate3;
-            }
-
-            // kasus 1: elemen pertama
-            if (head != nullptr && head->info.kodePenerbangan == kodePenerbangan) {
-                if (g == 1) {
-                    p->gate1 = head->next;
-                } else if (g == 2) {
-                    p->gate2 = head->next;
-                } else {
-                    p->gate3 = head->next;
+                while (head->next != q){
+                    head = head->next;
                 }
-                head->next = nullptr;
-                cout << "Jadwal berhasil dihapus." << endl;
-                return;
+                head->next = q->next;
             }
-            // kasus 2: tengah / akhir
-            while (head->next != nullptr && head->next->info.kodePenerbangan == kodePenerbangan) {
-                adrJadwal temp = head->next;
-                head->next = temp->next;
-                temp->next = nullptr;
-                cout << "Jadwal berhasil dihapus." << endl;
-                return;
-
-                head = head->next;
+        } else if(q->info.gate == 2){
+            head = p->gate2;
+            if (head->info.kodePenerbangan == kodePenerbangan){
+                p->gate2 = q->next;
+            } else {
+                while (head->next != q){
+                    head = head->next;
+                }
+                head->next = q->next;
+            }
+        } else if(q->info.gate == 3){
+            head = p->gate3;
+            if (head->info.kodePenerbangan == kodePenerbangan){
+                p->gate3 = q->next;
+            } else {
+                while (head->next != q){
+                    head = head->next;
+                }
+                head->next = q->next;
             }
         }
-        p = p->next;
+        q->next = nullptr;
+        cout << "jadwal berhasil dihapus" << endl;
     }
-    cout << "Kode penerbangan tidak ditemukan." << endl;
 }
 
 void updateJadwal(MLL &L, string kodePenerbangan, int berangkatBaru, int tibaBaru) {
-    // 1. cari jadwal sekaligus airport pemiliknya
+    //cari jadwal dan airport
     adrAirport p;
     adrJadwal q = findJadwalByKode(L, kodePenerbangan, p);
     if (q == nullptr) {
@@ -252,37 +245,49 @@ void updateJadwal(MLL &L, string kodePenerbangan, int berangkatBaru, int tibaBar
         return;
     }
 
-    // 2. cek bentrok: jam keberangkatan yang sama di gate yang sama tidak boleh
-    int gate = q->info.gate;
+    //cek bentrok jam keberangkatan
     adrJadwal cek;
-    if (gate == 1) {
+    if (q->info.gate == 1) {
         cek = p->gate1;
-    } else if (gate == 2) {
+    } else if (q->info.gate == 2) {
         cek = p->gate2;
     } else {
         cek = p->gate3;
     }
     while (cek != nullptr) {
         if (cek != q && cek->info.jamKeberangkatan == berangkatBaru) {
-            cout << "Gagal: jam keberangkatan tersebut sudah dipakai jadwal lain di Gate "
-                 << gate << ". Silakan input jam lagi." << endl;
+            cout << "Gagal: jam keberangkatan tersebut sudah dipakai jadwal lain di Gate " << cek->info.gate << " Silakan input jam lagi." << endl;
             return;
         }
         cek = cek->next;
     }
 
-    // 3. lepas dari list, ubah data, lalu sisip lagi (otomatis terurut)
+    //delete dari list, update, lalu insert lagi
     deleteJadwalByKode(L, kodePenerbangan);
+
     q->info.jamKeberangkatan = berangkatBaru;
     q->info.jamKedatangan = tibaBaru;
     q->info.statusPenerbangan = "Delayed";
+
     insertJadwal(L, p, q);
     cout << "Jadwal berhasil di-update, status menjadi Delayed." << endl;
 }
 
-// ===== PRINT =====
+//PRINT
+
+int bacaJam(string label) {
+    int jam, menit;
+    cout << label << " (contoh: 14 30): ";
+    cin >> jam >> menit;
+    while (jam < 0 || jam > 23 || menit < 0 || menit > 59) {
+        cout << "Jam tidak valid, ulangi: ";
+        cin >> jam >> menit;
+    }
+    return jam * 60 + menit;
+}
+
 void printJam(int menit) {
-    menit = menit % 1440;       // format 24 jam (1500 menit -> 01:00)
+    menit = menit % 1440;
     int h = menit / 60;
     int m = menit % 60;
     if (h < 10) cout << "0";
@@ -291,16 +296,15 @@ void printJam(int menit) {
     cout << m;
 }
 
-void printGate(int noGate, adrJadwal head) {
-    cout << "Gate " << noGate << ":" << endl;
+void printGate(int gate, adrJadwal head) {
+    cout << "Gate " << gate << ":" << endl;
     if (head == nullptr) {
         cout << "  (kosong)" << endl;
         return;
     }
     adrJadwal q = head;
     while (q != nullptr) {
-        cout << "  " << q->info.kodePenerbangan << " | " << q->info.maskapai
-             << " | Tujuan: " << q->info.tujuan << " | Berangkat: ";
+        cout << "  " << q->info.kodePenerbangan << " | " << q->info.maskapai << " | Tujuan: " << q->info.tujuan << " | Berangkat: ";
         printJam(q->info.jamKeberangkatan);
         cout << " | Tiba: ";
         printJam(q->info.jamKedatangan);
@@ -315,60 +319,6 @@ void printJadwal(adrAirport p) {
     printGate(3, p->gate3);
 }
 
-void printall(MLL L) {
-    if (L.first == nullptr) {
-        cout << "Data kosong." << endl;
-        return;
-    }
-    adrAirport p = L.first;
-    while (p != nullptr) {
-        cout << "Kota: " << p->info.kota << " - " << p->info.namaBandara
-             << " (" << p->info.kodeIATA << ")" << endl;
-        printJadwal(p);
-        p = p->next;
-    }
-}
-
-void printSemuaAirport(MLL L) {
-    if (L.first == nullptr) {
-        cout << "Data bandara kosong." << endl;
-        return;
-    }
-    int no = 1;
-    adrAirport p = L.first;
-    while (p != nullptr) {
-        cout << no << ". " << p->info.kodeIATA << " | " << p->info.namaBandara
-             << " | " << p->info.kota << endl;
-        no++;
-        p = p->next;
-    }
-}
-
-void printSemuaJadwal(MLL L) {
-    bool ada = false;
-    adrAirport p = L.first;
-    while (p != nullptr) {                  // bandara pertama dst.
-        for (int g = 1; g <= 3; g++) {      // gate 1, 2, 3
-            adrJadwal q = (g == 1) ? p->gate1 : (g == 2) ? p->gate2 : p->gate3;
-            while (q != nullptr) {
-                cout << "Gate " << g << " | " << q->info.kodePenerbangan
-                     << " | " << q->info.maskapai
-                     << " | Tujuan: " << q->info.tujuan << " | ";
-                printJam(q->info.jamKeberangkatan);
-                cout << " - ";
-                printJam(q->info.jamKedatangan);
-                cout << " | " << q->info.statusPenerbangan << endl;
-                ada = true;
-                q = q->next;
-            }
-        }
-        p = p->next;
-    }
-    if (!ada) {
-        cout << "Belum ada jadwal." << endl;
-    }
-}
-
 void inpobandara(MLL L,adrAirport p){
     cout << "Kode IATA : " << p->info.kodeIATA << endl;
     cout << "Bandara   : " << p->info.namaBandara << endl;
@@ -379,24 +329,80 @@ void  inpojadwal(adrJadwal q){
     cout << "  " << q->info.kodePenerbangan << " | "<< q->info.maskapai << " | Tujuan: "<< q->info.tujuan << " | " << q->info.statusPenerbangan << endl;
 }
 
-void printall(MLL L){
+void printSemuaAirport(MLL L) {
     adrAirport p;
 
-    p=L.first;
-    while (p!=nullptr)[
-        adrJadwal q;
+    p = L.first;
+    if (p == nullptr){
+        cout << "tidak ada Bandara " << endl;
+    } else {
+        while (p!=nullptr){
+            inpobandara(L,p);
+            p = p->next;
+        }
+    }
+    cout << endl;
+}
 
-        inpo(L,p);
+void printSemuaJadwal(MLL L) {
+    adrAirport p;
+    p = L.first;
+    while (p!=nullptr){
+        adrJadwal q;
         cout << "gate 1" << endl;
-        q=p->gate1
+        q=p->gate1;
         while (q!=nullptr){
             inpojadwal(q);
             q=q->next;
-        }
+        };
 
+        cout << "gate 2" << endl;
+         q=p->gate2;
+        while (q!=nullptr){
+            inpojadwal(q);
+            q=q->next;
+        };
+
+        cout << "gate 3" << endl;
+         q=p->gate3;
+        while (q!=nullptr){
+            inpojadwal(q);
+            q=q->next;
+        };
+        cout << endl;
+        p = p->next;
+    }
+}
+
+void printall(MLL L){
+    adrAirport p;
+
+    p = L.first;
+    while (p!=nullptr){
+        adrJadwal q;
+
+        inpobandara(L,p);
         cout << "gate 1" << endl;
+        q=p->gate1;
+        while (q!=nullptr){
+            inpojadwal(q);
+            q=q->next;
+        };
 
+        cout << "gate 2" << endl;
+         q=p->gate2;
+        while (q!=nullptr){
+            inpojadwal(q);
+            q=q->next;
+        };
 
-
-        ]
+        cout << "gate 3" << endl;
+         q=p->gate3;
+        while (q!=nullptr){
+            inpojadwal(q);
+            q=q->next;
+        };
+        cout << endl;
+        p = p->next;
+    }
 }

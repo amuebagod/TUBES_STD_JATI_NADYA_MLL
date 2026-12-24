@@ -28,6 +28,7 @@ struct elmAirport{
     Airport info;
     adrAirport next;
     adrAirport prev;
+
     adrJadwal gate1;
     adrJadwal gate2;
     adrJadwal gate3;
@@ -61,6 +62,9 @@ void deleteJadwalByKode(MLL &L, string kodePenerbangan);
 void updateJadwal(MLL &L, string kodePenerbangan, int berangkatBaru, int tibaBaru);
 
 // Print
+int bacaJam(string label);
+void inpobandara(MLL L,adrAirport p);
+void  inpojadwal(adrJadwal q);
 void printJam(int menit);
 void printGate(int noGate, adrJadwal head);
 void printJadwal(adrAirport p);
