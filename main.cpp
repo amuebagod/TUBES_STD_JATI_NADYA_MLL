@@ -12,8 +12,8 @@ int main() {
     do {
         cout << endl;
         cout << "===== MENU BANDARA & JADWAL =====" << endl;
-        cout << "1. Find Airport" << endl;
-        cout << "2. Tambah Airport" << endl;
+        cout << "1. Tambah Airport" << endl;
+        cout << "2. Find Airport" << endl;
         cout << "3. Delete Airport" << endl;
         cout << "4. Tambah Jadwal" << endl;
         cout << "5. Delete Jadwal" << endl;
@@ -27,17 +27,7 @@ int main() {
         cin >> pilihan;
 
         switch (pilihan) {
-        case 1: {   // Find Airport
-            cout << "Kode IATA bandara: ";
-            cin >> iata;
-            printAirportByIATA(L, iata);
-            adrAirport p = findAirportByIATA(L, iata);
-            if (p != nullptr) {
-                printJadwal(p);
-            }
-            break;
-        }
-        case 2: {   // Tambah Airport
+        case 1: {   // Tambah Airport
             Airport a;
             cout << "Kode IATA    : ";
             cin >> a.kodeIATA;
@@ -45,8 +35,19 @@ int main() {
             cin >> ws;
             getline(cin, a.namaBandara);
             cout << "Kota         : ";
+            cin >> ws;
             getline(cin, a.kota);
             insertAirport(L, createAirport(a));
+            break;
+        }
+        case 2: {   // Find Airport
+            cout << "Kode IATA bandara: ";
+            cin >> iata;
+            printAirportByIATA(L, iata);
+            adrAirport p = findAirportByIATA(L, iata);
+            if (p != nullptr) {
+                printJadwal(p);
+            }
             break;
         }
         case 3: {   // Delete Airport
