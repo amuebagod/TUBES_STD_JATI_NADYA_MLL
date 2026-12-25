@@ -326,7 +326,11 @@ void inpobandara(MLL L,adrAirport p){
 }
 
 void  inpojadwal(adrJadwal q){
-    cout << "  " << q->info.kodePenerbangan << " | "<< q->info.maskapai << " | Tujuan: "<< q->info.tujuan << " | " << q->info.statusPenerbangan << endl;
+    cout << "  " << q->info.kodePenerbangan << " | "<< q->info.maskapai << " | Tujuan: "<< q->info.tujuan << " | ";
+    printJam(q->info.jamKeberangkatan);
+    cout << " - ";
+    printJam(q->info.jamKedatangan);
+    cout << " | " << q->info.statusPenerbangan << endl;
 }
 
 void printSemuaAirport(MLL L) {
@@ -339,9 +343,10 @@ void printSemuaAirport(MLL L) {
         while (p!=nullptr){
             inpobandara(L,p);
             p = p->next;
+            cout << endl;
+
         }
     }
-    cout << endl;
 }
 
 void printSemuaJadwal(MLL L) {
@@ -351,20 +356,29 @@ void printSemuaJadwal(MLL L) {
         adrJadwal q;
         cout << "gate 1" << endl;
         q=p->gate1;
+        if (q == nullptr){
+            cout << "( kosong )" << endl;
+        }
         while (q!=nullptr){
             inpojadwal(q);
             q=q->next;
         };
 
         cout << "gate 2" << endl;
-         q=p->gate2;
+        q=p->gate2;
+        if (q == nullptr){
+            cout << "( kosong )" << endl;
+        }
         while (q!=nullptr){
             inpojadwal(q);
             q=q->next;
         };
 
         cout << "gate 3" << endl;
-         q=p->gate3;
+        q=p->gate3;
+        if (q == nullptr){
+            cout << "( kosong )" << endl;
+        }
         while (q!=nullptr){
             inpojadwal(q);
             q=q->next;
@@ -384,20 +398,29 @@ void printall(MLL L){
         inpobandara(L,p);
         cout << "gate 1" << endl;
         q=p->gate1;
+        if (q == nullptr){
+            cout << "( kosong )" << endl;
+        }
         while (q!=nullptr){
             inpojadwal(q);
             q=q->next;
         };
 
         cout << "gate 2" << endl;
-         q=p->gate2;
+        q=p->gate2;
+        if (q == nullptr){
+            cout << "( kosong )" << endl;
+        }
         while (q!=nullptr){
             inpojadwal(q);
             q=q->next;
         };
 
         cout << "gate 3" << endl;
-         q=p->gate3;
+        q=p->gate3;
+        if (q == nullptr){
+            cout << "( kosong )" << endl;
+        }
         while (q!=nullptr){
             inpojadwal(q);
             q=q->next;
